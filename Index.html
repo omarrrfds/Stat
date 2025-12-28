@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Wait Time Analysis</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        },
+                        rose: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-200 selection:text-teal-900">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 text-teal-600 font-bold text-xl">
+                <i data-lucide="activity"></i>
+                <span>MedStat Analytics</span>
+            </div>
+            <a href="#conclusion" class="text-sm font-medium text-slate-500 hover:text-teal-600 transition-colors">
+                Jump to Verdict
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col justify-center items-center text-center px-6 overflow-hidden pt-20">
+        <!-- Background decorative blob -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-teal-100/50 rounded-full blur-3xl -z-10 opacity-60 mix-blend-multiply"></div>
+        <div class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-rose-100/50 rounded-full blur-3xl -z-10 opacity-60 mix-blend-multiply"></div>
+
+        <div class="reveal">
+            <div class="inline-flex p-4 rounded-full bg-teal-100 text-teal-700 mb-8 shadow-sm">
+                <i data-lucide="clock" class="w-8 h-8"></i>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 mb-6 leading-tight">
+                The 30-Minute <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-teal-700">Myth</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                We analyzed <strong>100 patient records</strong> to answer one critical question:
+                <br class="hidden md:block" />
+                <span class="font-semibold text-slate-800">Is the hospital actually meeting its speed targets?</span>
+            </p>
+        </div>
+
+        <div class="absolute bottom-10 animate-bounce text-slate-400">
+            <i data-lucide="arrow-down" class="w-8 h-8"></i>
+        </div>
+    </section>
+
+    <!-- The Goal vs Reality Section -->
+    <section class="py-24 px-6 bg-white border-t border-slate-100">
+        <div class="max-w-5xl mx-auto">
+            <div class="reveal text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900">Expectation vs. Reality</h2>
+                <div class="w-24 h-1 bg-teal-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-stretch">
+                <!-- The Target Card -->
+                <div class="reveal delay-200">
+                    <div class="bg-slate-50 h-full p-8 rounded-3xl border border-slate-100 shadow-lg hover:shadow-xl transition-all duration-300 relative overflow-hidden group hover:-translate-y-2">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 duration-500">
+                            <i data-lucide="check-circle" class="w-32 h-32 text-teal-600"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-400 mb-2 uppercase tracking-widest">The Goal</h3>
+                        <div class="text-6xl font-extrabold text-teal-600 mb-4 tracking-tight">30 <span class="text-2xl font-medium text-teal-400">min</span></div>
+                        <p class="text-slate-600 text-lg">
+                            This is the standard. The hospital claims the average waiting time is just half an hour.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- The Reality Card -->
+                <div class="reveal delay-400">
+                    <div class="bg-rose-50 h-full p-8 rounded-3xl border border-rose-100 shadow-lg hover:shadow-xl transition-all duration-300 relative overflow-hidden group hover:-translate-y-2">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 duration-500">
+                            <i data-lucide="alert-circle" class="w-32 h-32 text-rose-600"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-rose-400 mb-2 uppercase tracking-widest">The Reality</h3>
+                        <div class="text-6xl font-extrabold text-rose-600 mb-4 tracking-tight flex items-baseline">
+                            <span class="counter" data-target="168">0</span> <span class="text-2xl font-medium text-rose-400 ml-2">min</span>
+                        </div>
+                        <p class="text-slate-700 text-lg">
+                            Our analysis revealed a shocking sample mean. That is <span class="font-bold bg-rose-200/50 px-1 rounded text-rose-800">5.6x longer</span> than expected.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Data Visualization -->
+    <section class="py-24 px-6 bg-slate-900 text-white overflow-hidden relative">
+        <!-- Grid pattern overlay -->
+        <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+        
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="reveal mb-16">
+                <h2 class="text-3xl font-bold flex items-center gap-3">
+                    <i data-lucide="bar-chart-2" class="text-teal-400"></i> The Data Visualization
+                </h2>
+                <p class="text-slate-400 mt-2">Visualizing the gap between policy and practice.</p>
+            </div>
+            
+            <div class="space-y-12">
+                <!-- Bar 1 -->
+                <div class="reveal">
+                    <div class="flex justify-between mb-2 text-sm text-slate-400 font-medium tracking-wide">
+                        <span>TARGET TIME</span>
+                        <span>30 min</span>
+                    </div>
+                    <div class="h-14 bg-slate-800/50 rounded-xl overflow-hidden relative border border-slate-700/50">
+                        <div class="bar-animation absolute top-0 left-0 h-full bg-teal-500 rounded-xl flex items-center justify-end px-4 font-bold text-teal-950 shadow-[0_0_20px_rgba(20,184,166,0.3)]" data-width="18%">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bar 2 -->
+                <div class="reveal delay-200">
+                    <div class="flex justify-between mb-2 text-sm text-rose-300 font-medium tracking-wide">
+                        <span>ACTUAL MEAN TIME</span>
+                        <span>168.11 min</span>
+                    </div>
+                    <div class="h-14 bg-slate-800/50 rounded-xl overflow-hidden relative border border-slate-700/50">
+                        <div class="bar-animation absolute top-0 left-0 h-full bg-rose-500 rounded-xl flex items-center justify-end px-4 font-bold text-white shadow-[0_0_30px_rgba(244,63,94,0.4)]" data-width="100%">
+                        </div>
+                    </div>
+                    <div class="mt-3 flex justify-end items-center gap-2 text-xs text-slate-500">
+                        <i data-lucide="info" class="w-3 h-3"></i> Standard Deviation: ±84.97 min
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 reveal delay-300">
+                <div class="p-8 bg-slate-800/60 backdrop-blur rounded-2xl border border-slate-700 hover:border-teal-500/30 transition-colors">
+                   <h4 class="text-teal-400 font-bold mb-3 flex items-center gap-2">
+                       <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                       95% Confidence Interval
+                   </h4>
+                   <p class="text-slate-300 text-lg leading-relaxed">
+                     We are <strong class="text-white">95% confident</strong> that the true average waiting time lies somewhere between <span class="font-mono bg-slate-950 px-2 py-1 rounded text-teal-200 border border-slate-700">151.25</span> and <span class="font-mono bg-slate-950 px-2 py-1 rounded text-teal-200 border border-slate-700">184.96</span> minutes.
+                     <br/><br/>
+                     <span class="text-sm text-slate-400">Even the "best-case" scenario is drastically failing the 30-minute target.</span>
+                   </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Science (Hypothesis Test) -->
+    <section class="py-24 px-6 bg-gradient-to-b from-slate-50 to-white">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="reveal mb-12">
+                <div class="inline-flex p-3 rounded-full bg-indigo-100 text-indigo-600 mb-6">
+                    <i data-lucide="trending-up" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+                    Is it just bad luck?
+                </h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                    Could this high average just be a fluke in our sample of 100 people? We ran a <strong>Hypothesis Test</strong> to find out mathematically.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 text-left">
+                <!-- H0 -->
+                <div class="reveal delay-100 bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="text-xs font-bold text-slate-400 uppercase mb-3 tracking-wider">Null Hypothesis (H0)</div>
+                    <div class="text-xl font-bold text-slate-800 mb-1">Mean = 30 mins</div>
+                    <div class="text-sm text-slate-500 italic">"The system is working fine."</div>
+                </div>
+
+                <!-- Ha -->
+                <div class="reveal delay-200 bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                    <div class="text-xs font-bold text-slate-400 uppercase mb-3 tracking-wider">Alt Hypothesis (Ha)</div>
+                    <div class="text-xl font-bold text-slate-800 mb-1">Mean ≠ 30 mins</div>
+                    <div class="text-sm text-slate-500 italic">"The system is broken."</div>
+                </div>
+
+                <!-- P-Value -->
+                <div class="reveal delay-300 bg-indigo-600 p-8 rounded-2xl shadow-xl transform md:-translate-y-4 relative overflow-hidden text-white">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+                    <div class="text-xs font-bold text-indigo-200 uppercase mb-3 tracking-wider">The P-Value Result</div>
+                    <div class="text-3xl font-mono font-bold break-all mb-2">1.06e-29</div>
+                    <div class="text-sm text-indigo-100 opacity-90">
+                        This is statistically <span class="font-bold underline decoration-indigo-400 underline-offset-4">ZERO</span>.
+                        <br/>There is virtually no chance this is random error.
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal delay-500 mt-16">
+                <div class="inline-flex items-center gap-3 bg-rose-100 text-rose-800 px-8 py-4 rounded-full font-bold text-lg animate-[pulse_3s_infinite]">
+                    <i data-lucide="x-circle"></i> Decision: Reject the Null Hypothesis
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Footer -->
+    <footer id="conclusion" class="bg-slate-900 text-slate-300 py-24 px-6 border-t border-slate-800">
+        <div class="max-w-3xl mx-auto text-center reveal">
+            <h2 class="text-4xl font-bold text-white mb-8">The Verdict</h2>
+            
+            <div class="space-y-6 text-xl leading-relaxed text-slate-400">
+                <p>
+                    The data speaks loudly. The hospital is <span class="text-rose-400 font-bold bg-rose-400/10 px-2 py-1 rounded">not meeting</span> its target service level.
+                </p>
+                <p>
+                    With a mean wait time of <strong class="text-white">168 minutes</strong> against a target of 30, minor adjustments won't suffice. Significant operational restructuring is required.
+                </p>
+            </div>
+
+            <div class="flex justify-center gap-4 mt-12 mb-12">
+                <div class="h-1.5 w-16 bg-teal-500 rounded-full opacity-50"></div>
+                <div class="h-1.5 w-16 bg-rose-500 rounded-full"></div>
+                <div class="h-1.5 w-16 bg-indigo-500 rounded-full opacity-50"></div>
+            </div>
+            
+            <p class="text-sm text-slate-600 font-mono">
+                Source: "Testing the Mean Waiting Time at a Hospital" (n=100) <br/>
+                Generated with MedStat Analytics Engine
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Reveal on Scroll Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                    
+                    // Trigger counter if inside this reveal
+                    const counter = reveal.querySelector('.counter');
+                    if(counter && !counter.classList.contains('counted')) {
+                        animateCounter(counter);
+                        counter.classList.add('counted');
+                    }
+
+                    // Trigger bar animation if inside this reveal
+                    const bars = reveal.querySelectorAll('.bar-animation');
+                    bars.forEach(bar => {
+                        if(!bar.classList.contains('expanded')) {
+                            bar.style.width = bar.getAttribute('data-width');
+                            bar.style.transition = "width 2s cubic-bezier(0.22, 1, 0.36, 1)";
+                            bar.classList.add('expanded');
+                        }
+                    });
+                }
+            });
+        };
+
+        // 2. Number Counter Animation
+        function animateCounter(el) {
+            const target = parseInt(el.getAttribute('data-target'));
+            const duration = 2500; // ms
+            const stepTime = Math.abs(Math.floor(duration / target));
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += 1;
+                el.innerText = current;
+                if (current >= target) {
+                    clearInterval(timer);
+                    el.innerText = target; // Ensure exact end
+                }
+            }, Math.max(stepTime, 10)); // Prevent too fast updates
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+
+    </script>
+</body>
+</html>
